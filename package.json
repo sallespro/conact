@@ -1,0 +1,63 @@
+{
+  "name": "browser-shell-unified-server",
+  "version": "1.0.0",
+  "description": "Unified server for WebSocket browser automation and MCP integration",
+  "main": "dist/unified-server.js",
+  "bin": {
+    "browser-shell": "dist/unified-server.js"
+  },
+  "scripts": {
+    "start": "node dist/unified-server.js",
+    "dev": "nodemon --exec ts-node src/unified-server.ts",
+    "build": "tsc",
+    "build:frontend": "cd frontend && npm run build",
+    "build:all": "npm run build:frontend && npm run build",
+    "mcp": "MCP_MODE=true npm run build:all && MCP_MODE=true node dist/unified-server.js",
+    "mcp:dev": "MCP_MODE=true nodemon --exec ts-node src/unified-server.ts",
+    "dev:frontend": "cd frontend && npm run dev",
+    "test": "npm run build && node dist/test-unified.js",
+    "test:ws": "node dist/test-websocket.js",
+    "test:mcp": "node dist/test-mcp.js",
+    "test:all": "npm run build && node dist/test-unified.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "mcp",
+    "browser",
+    "javascript",
+    "automation",
+    "websocket",
+    "claude-code",
+    "unified"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.4.21",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "express": "^5.1.0",
+    "lucide-react": "^0.545.0",
+    "postcss": "^8.5.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss": "^4.1.14",
+    "vite": "^7.1.10",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.7.2",
+    "@types/ws": "^8.18.1",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

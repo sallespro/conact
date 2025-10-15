@@ -1,0 +1,38 @@
+{
+  "name": "browser-shell-unified",
+  "version": "1.0.0",
+  "description": "Unified server for WebSocket browser automation and MCP integration",
+  "main": "dist/unified-server.js",
+  "bin": {
+    "browser-shell": "dist/unified-server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/unified-server.js",
+    "mcp": "MCP_MODE=true node dist/unified-server.js"
+  },
+  "keywords": ["mcp", "browser", "javascript", "automation", "websocket", "unified"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "express": "^5.1.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.7.2",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "mcpServers": {
+    "browser-shell": {
+      "command": "node",
+      "args": ["dist/unified-server.js"],
+      "description": "Unified server for browser automation through WebSocket and MCP integration"
+    }
+  }
+}
